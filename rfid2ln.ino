@@ -310,7 +310,7 @@ void loop() {
 
     LN_STATUS lnSent = LocoNet.send( &SendPacketSensor[uiBufRdIdx], LN_BACKOFF_MAX - (ucBoardAddrLo % 10));   //trying to differentiate the ln answer time
 
-    if (lnSent = LN_DONE) { //message sent OK
+    if (lnSent == LN_DONE) { //message sent OK
       if (uiBufRdIdx < LN_BUFF_LEN) {
         uiBufRdIdx++;
       } else {
@@ -329,4 +329,3 @@ void loop() {
     lnDecodeMessage(LnPacket);
   }//if( LnPacket)
 }
-
